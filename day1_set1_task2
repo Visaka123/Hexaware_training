@@ -1,0 +1,51 @@
+import java.util.*;
+
+public class Set1_Task2_Sorting {
+    static void bubbleSortDescending(double[] a) {
+        for (int i = 0; i < a.length - 1; i++) {
+            for (int j = 0; j < a.length - i - 1; j++) {
+                if (a[j] < a[j + 1]) {
+                    double temp = a[j]; a[j] = a[j + 1]; a[j + 1] = temp;
+                }
+            }
+        }
+    }
+
+    static void mergeSortDescending(double[] a, int left, int right) {
+        if (left >= right) return;
+        int mid = left + (right - left) / 2;
+        mergeSortDescending(a, left, mid);
+        mergeSortDescending(a, mid + 1, right);
+        double[] temp = new double[right - left + 1];
+        int i = left, j = mid + 1, k = 0;
+        while (i <= mid && j <= right) {
+            if (a[i] >= a[j]) temp[k++] = a[i++];
+            else temp[k++] = a[j++];
+        }
+        while (i <= mid) temp[k++] = a[i++];
+        while (j <= right) temp[k++] = a[j++];
+        for (i = 0; i < temp.length; i++) a[left + i] = temp[i];
+    }
+
+    public static void main(String[] args) {
+        double[] original = {500, 200, 800, 100, 600};
+        double[] bubble = original.clone();
+        double[] merge = original.clone();
+        double[] builtIn = original.clone();
+
+        bubbleSortDescending(bubble);
+        mergeSortDescending(merge, 0, merge.length - 1);
+        // Built-in sort ascending, then reverse for descending.
+        Arrays.sort(builtIn);
+        for (int i = 0; i < builtIn.length / 2; i++) {
+            double t = builtIn[i];
+            builtIn[i] = builtIn[builtIn.length - 1 - i];
+            builtIn[builtIn.length - 1 - i] = t;
+        }
+
+        System.out.println("Bubble Sort: " + Arrays.toString(bubble));
+        System.out.println("Merge Sort:  " + Arrays.toString(merge));
+        System.out.println("Built-in:    " + Arrays.toString(builtIn));
+        System.out.println("Bubble: O(n^2), Merge: O(n log n), built-in object/primitive sort: O(n log n) typical.");
+    }
+}
