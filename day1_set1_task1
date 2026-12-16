@@ -1,0 +1,112 @@
+import java.io.*;
+import java.util.*;
+
+public class Set1_Task1_CSVSearch {
+    static class Order {
+        int orderId;
+        String customerId;
+        double amount;
+        String createdAt;
+
+        Order(int id, String customer, double amount, String createdAt) {
+            this.orderId = id;
+            this.customerId = customer;
+            this.amount = amount;
+            this.createdAt = createdAt;
+        }
+
+        public String toString() {
+            return "orderId=" + orderId + ", customerId=" + customerId
+                    + ", amount=" + amount + ", createdAt=" + createdAt;
+        }
+    }
+
+    static Order linearSearch(List<Order> orders, int key) {
+        for (Order order : orders) {
+            if (order.orderId == key) return order;
+        }
+        return null;
+    }
+
+    static Order binarySearch(List<Order> orders, int key) {
+        int low = 0, high = orders.size() - 1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            int id = orders.get(mid).orderId;
+            if (id == key) return orders.get(mid);
+            if (id < key) low = mid + 1;
+            else high = mid - 1;
+        }
+        return null;
+    }
+
+    static File resolveCSVFile(String fileName) {
+        String[] candidates = {
+            fileName,
+            "Day1_All_Java_Solutions" + File.separator + fileName,
+            ".." + File.separator + fileName
+        };
+        for (String path : candidates) {
+            File file = new File(path);
+            if (file.isFile()) return file;
+        }
+        return new File(fileName);
+    }
+
+    static List<Order> loadCSV(String fileName) throws IOException {
+        List<Order> orders = new ArrayList<Order>();
+        File csvFile = resolveCSVFile(fileName);
+        try (BufferedReader br = new BufferedReader(new FileReader(csvFile))) {
+            String line;
+            br.readLine(); // Skip CSV header
+            while ((line = br.readLine()) != null) {
+                if (line.trim().isEmpty()) continue;
+                String[] data = line.split(",", -1);
+                if (data.length < 4) continue;
+                orders.add(new Order(
+                        Integer.parseInt(data[0].trim()),
+                        data[1].trim(),
+                        Double.parseDouble(data[2].trim()),
+                        data[3].trim()));
+            }
+        }
+        return orders;
+    }
+
+    public static void main(String[] args) throws Exception {
+        // Put orders.csv in the project root (or Day1_All_Java_Solutions folder).
+        List<Order> orders = loadCSV("orders.csv");
+        System.out.println("Total records loaded: " + orders.size());
+
+        try (Scanner sc = new Scanner(System.in)) {
+            System.out.print("Enter order ID to search: ");
+            if (!sc.hasNextInt()) {
+                System.out.println("Invalid order ID. Please enter an integer.");
+                return;
+            }
+            int key = sc.nextInt();
+
+            long start = System.nanoTime();
+            Order linearResult = linearSearch(orders, key);
+            long linearTime = System.nanoTime() - start;
+
+            // Binary search requires records sorted by orderId.
+            Collections.sort(orders, new Comparator<Order>() {
+                public int compare(Order a, Order b) {
+                    return Integer.compare(a.orderId, b.orderId);
+                }
+            });
+
+            start = System.nanoTime();
+            Order binaryResult = binarySearch(orders, key);
+            long binaryTime = System.nanoTime() - start;
+
+            System.out.println("\nLinear Search Result: " + linearResult);
+            System.out.println("Linear Search Time: " + linearTime + " ns");
+            System.out.println("\nBinary Search Result: " + binaryResult);
+            System.out.println("Binary Search Time (sorting excluded): " + binaryTime + " ns");
+            System.out.println("\nComplexity: Linear O(n), Binary O(log n).");
+            System.out.println("Note: Repeat the benchmark several times for a more reliable comparison.");
+        }
+    }
+}
