@@ -1,0 +1,35 @@
+public class Set3_Task1_PatientSearch {
+    static int linearSearch(int[] a, int key) {
+        for (int i = 0; i < a.length; i++) if (a[i] == key) return i;
+        return -1;
+    }
+    static int binarySearch(int[] a, int key) {
+        int low = 0, high = a.length - 1;
+        while (low <= high) {
+            int mid = low + (high - low) / 2;
+            if (a[mid] == key) return mid;
+            if (a[mid] < key) low = mid + 1;
+            else high = mid - 1;
+        }
+        return -1;
+    }
+    public static void main(String[] args) {
+        int[] patientIds = new int[20000];
+        for (int i = 0; i < patientIds.length; i++) patientIds[i] = 10001 + i;
+        int key = 29999;
+
+        long start = System.nanoTime();
+        for (int i = 0; i < 1000; i++) linearSearch(patientIds, key);
+        long linear = System.nanoTime() - start;
+
+        start = System.nanoTime();
+        for (int i = 0; i < 1000; i++) binarySearch(patientIds, key);
+        long binary = System.nanoTime() - start;
+
+        System.out.println("Linear index: " + linearSearch(patientIds, key));
+        System.out.println("Binary index: " + binarySearch(patientIds, key));
+        System.out.println("1000 linear lookups: " + linear + " ns");
+        System.out.println("1000 binary lookups: " + binary + " ns");
+        System.out.println("Linear O(n); Binary O(log n), with sorted patient IDs.");
+    }
+}
