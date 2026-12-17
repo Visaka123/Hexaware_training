@@ -1,0 +1,9 @@
+public class Set1_Task1_BSTCategories {
+ static class Node { String v; Node l,r; Node(String v){this.v=v;} }
+ static Node add(Node n,String v){ if(n==null)return new Node(v); int c=v.compareToIgnoreCase(n.v); if(c<0)n.l=add(n.l,v); else if(c>0)n.r=add(n.r,v); return n; }
+ static boolean find(Node n,String v){if(n==null)return false; int c=v.compareToIgnoreCase(n.v); return c==0 || (c<0?find(n.l,v):find(n.r,v));}
+ static void in(Node n){if(n!=null){in(n.l);System.out.print(n.v+" ");in(n.r);}}
+ static void pre(Node n){if(n!=null){System.out.print(n.v+" ");pre(n.l);pre(n.r);}}
+ static void post(Node n){if(n!=null){post(n.l);post(n.r);System.out.print(n.v+" ");}}
+ public static void main(String[]x){String[] a={"Electronics","Books","Clothing","Home","Beauty","Sports","Toys","Grocery","Furniture","Footwear","Jewellery","Automotive","Garden","Music","Stationery"}; Node root=null;for(String s:a)root=add(root,s);System.out.print("Inorder: ");in(root);System.out.print("\nPreorder: ");pre(root);System.out.print("\nPostorder: ");post(root);System.out.println("\nSearch Electronics: "+find(root,"Electronics"));System.out.println("Search Pharmacy: "+find(root,"Pharmacy"));}
+}
