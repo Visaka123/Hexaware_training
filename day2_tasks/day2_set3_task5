@@ -1,0 +1,4 @@
+public class Set3_Task5_PalindromeHubRoute {
+ static boolean palindrome(String s){String t=s.replaceAll("[^A-Za-z0-9]","").toUpperCase();int l=0,r=t.length()-1;while(l<r){if(t.charAt(l)!=t.charAt(r))return false;l++;r--;}return true;}
+ public static void main(String[]x){String a="A-B-C-B-A",b="HUB-A / HUB-B / HUB-C";System.out.println(a+" palindrome? "+palindrome(a));System.out.println(b+" palindrome? "+palindrome(b));System.out.println("Two-pointer scan O(n); normalized string uses O(n) extra space.");}
+}
