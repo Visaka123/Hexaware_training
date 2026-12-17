@@ -1,0 +1,9 @@
+import java.util.*;
+public class Set1_Task3_DeploymentGraph {
+ static class G {Map<String,List<String>> a=new LinkedHashMap<String,List<String>>();void edge(String u,String v){if(!a.containsKey(u))a.put(u,new ArrayList<String>());if(!a.containsKey(v))a.put(v,new ArrayList<String>());a.get(u).add(v);}
+ void bfs(String s){Set<String> seen=new HashSet<String>();Queue<String> q=new LinkedList<String>();q.add(s);seen.add(s);System.out.print("BFS: ");while(!q.isEmpty()){String u=q.poll();System.out.print(u+" ");for(String v:a.get(u))if(seen.add(v))q.add(v);}System.out.println();}
+ void dfs(String u,Set<String>s){s.add(u);System.out.print(u+" ");for(String v:a.get(u))if(!s.contains(v))dfs(v,s);}
+ boolean cycle(){Set<String> done=new HashSet<String>(),active=new HashSet<String>();for(String u:a.keySet())if(cycle(u,done,active))return true;return false;}
+ boolean cycle(String u,Set<String>d,Set<String>act){if(act.contains(u))return true;if(d.contains(u))return false;d.add(u);act.add(u);for(String v:a.get(u))if(cycle(v,d,act))return true;act.remove(u);return false;}}
+ public static void main(String[]z){G g=new G();g.edge("cart","pricing");g.edge("pricing","inventory");g.edge("inventory","payment");g.edge("payment","notification");g.edge("cart","catalog");g.bfs("cart");System.out.print("DFS: ");g.dfs("cart",new HashSet<String>());System.out.println("\nCycle: "+g.cycle());g.edge("notification","cart");System.out.println("After back-edge, cycle: "+g.cycle());}
+}
