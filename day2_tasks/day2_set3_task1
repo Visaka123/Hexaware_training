@@ -1,0 +1,7 @@
+public class Set3_Task1_BSTHubHeight {
+ static class N{String v;N l,r;N(String v){this.v=v;}}
+ static N add(N n,String v){if(n==null)return new N(v);int c=v.compareToIgnoreCase(n.v);if(c<0)n.l=add(n.l,v);else if(c>0)n.r=add(n.r,v);return n;}
+ static boolean has(N n,String v){if(n==null)return false;int c=v.compareToIgnoreCase(n.v);return c==0||(c<0?has(n.l,v):has(n.r,v));}
+ static int height(N n){return n==null?-1:1+Math.max(height(n.l),height(n.r));}
+ public static void main(String[]x){String[] a={"HUB-D","HUB-B","HUB-F","HUB-A","HUB-C"};N r=null;for(String s:a)r=add(r,s);System.out.println("Search HUB-C: "+has(r,"HUB-C"));System.out.println("Height in edges: "+height(r));N sorted=null;for(String s:new String[]{"HUB-A","HUB-B","HUB-C","HUB-D","HUB-E"})sorted=add(sorted,s);System.out.println("Height after sorted insertion: "+height(sorted));System.out.println("Sorted insertion creates a skewed tree with height n-1.");}
+}
