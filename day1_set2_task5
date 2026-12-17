@@ -1,0 +1,33 @@
+public class Set2_Task5_DivideConquerMinMax {
+    static class MinMax {
+        int min, max;
+        MinMax(int min, int max) { this.min = min; this.max = max; }
+    }
+
+    static MinMax find(int[] a, int left, int right) {
+        if (left == right) return new MinMax(a[left], a[left]);
+        if (right == left + 1)
+            return new MinMax(Math.min(a[left], a[right]), Math.max(a[left], a[right]));
+
+        int mid = (left + right) / 2;
+        MinMax x = find(a, left, mid);
+        MinMax y = find(a, mid + 1, right);
+        return new MinMax(Math.min(x.min, y.min), Math.max(x.max, y.max));
+    }
+
+    public static void main(String[] args) {
+        int[] amounts = {500, 200, 900, 100, 700, 450};
+        MinMax result = find(amounts, 0, amounts.length - 1);
+        System.out.println("Minimum amount: " + result.min);
+        System.out.println("Maximum amount: " + result.max);
+
+        // Brute-force scan
+        int min = amounts[0], max = amounts[0];
+        for (int value : amounts) {
+            if (value < min) min = value;
+            if (value > max) max = value;
+        }
+        System.out.println("Brute force min/max: " + min + " / " + max);
+        System.out.println("Both are O(n) time; divide-and-conquer uses recursion.");
+    }
+}
