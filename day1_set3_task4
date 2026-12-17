@@ -1,0 +1,33 @@
+public class Set3_Task4_PatientQueueStack {
+    static class Queue {
+        int[] a = new int[5]; int front = 0, rear = 0, size = 0;
+        void offer(int x) {
+            if (size == a.length) { System.out.println("Token line full"); return; }
+            a[rear] = x; rear = (rear + 1) % a.length; size++;
+        }
+        int poll() {
+            if (size == 0) throw new RuntimeException("No patients waiting");
+            int x = a[front]; front = (front + 1) % a.length; size--; return x;
+        }
+    }
+    static class Stack {
+        int[] a = new int[5]; int top = -1;
+        void push(int x) {
+            if (top == a.length - 1) { System.out.println("History full"); return; }
+            a[++top] = x;
+        }
+        int pop() {
+            if (top == -1) throw new RuntimeException("No recent history");
+            return a[top--];
+        }
+    }
+    public static void main(String[] args) {
+        Queue walkIn = new Queue();
+        walkIn.offer(101); walkIn.offer(102); walkIn.offer(103);
+        System.out.println("Next walk-in token: " + walkIn.poll());
+
+        Stack history = new Stack();
+        history.push(101); history.push(102); history.push(103);
+        System.out.println("Most recently viewed patient: " + history.pop());
+    }
+}
