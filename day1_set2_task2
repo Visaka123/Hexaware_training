@@ -1,0 +1,58 @@
+import java.util.*;
+
+public class Set2_Task2_StatementSort {
+    static class Transaction {
+        String timestamp, name;
+        Transaction(String timestamp, String name) {
+            this.timestamp = timestamp; this.name = name;
+        }
+        public String toString() { return timestamp + " " + name; }
+    }
+
+    static void insertionSort(Transaction[] a) {
+        for (int i = 1; i < a.length; i++) {
+            Transaction key = a[i];
+            int j = i - 1;
+            while (j >= 0 && a[j].timestamp.compareTo(key.timestamp) > 0) {
+                a[j + 1] = a[j];
+                j--;
+            }
+            a[j + 1] = key;
+        }
+    }
+
+    static void mergeSort(Transaction[] a, int left, int right) {
+        if (left >= right) return;
+        int mid = (left + right) / 2;
+        mergeSort(a, left, mid);
+        mergeSort(a, mid + 1, right);
+        Transaction[] temp = new Transaction[right - left + 1];
+        int i = left, j = mid + 1, k = 0;
+        while (i <= mid && j <= right) {
+            // <= keeps merge sort stable when timestamps are equal.
+            if (a[i].timestamp.compareTo(a[j].timestamp) <= 0) temp[k++] = a[i++];
+            else temp[k++] = a[j++];
+        }
+        while (i <= mid) temp[k++] = a[i++];
+        while (j <= right) temp[k++] = a[j++];
+        for (i = 0; i < temp.length; i++) a[left + i] = temp[i];
+    }
+
+    static void print(Transaction[] a) {
+        for (Transaction t : a) System.out.println(t);
+    }
+
+    public static void main(String[] args) {
+        Transaction[] data = {
+            new Transaction("2026-12-16 10:00", "Transaction A"),
+            new Transaction("2026-12-16 09:30", "Transaction C"),
+            new Transaction("2026-12-16 10:00", "Transaction B")
+        };
+        Transaction[] first = data.clone(), second = data.clone();
+        insertionSort(first);
+        mergeSort(second, 0, second.length - 1);
+        System.out.println("Insertion sort:"); print(first);
+        System.out.println("Merge sort:"); print(second);
+        System.out.println("Both implementations are stable. Insertion O(n^2); Merge O(n log n).");
+    }
+}
