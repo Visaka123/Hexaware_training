@@ -1,0 +1,5 @@
+import java.util.*;
+public class Set3_Task2_ParcelHubScans {
+ static class Scan{String tracking,hub;Scan(String t,String h){tracking=t;hub=h;}public boolean equals(Object o){if(!(o instanceof Scan))return false;Scan s=(Scan)o;return tracking.equals(s.tracking)&&hub.equals(s.hub);}public int hashCode(){return Objects.hash(tracking,hub);}}
+ public static void main(String[]x){Map<String,String> latestHub=new HashMap<String,String>();Set<Scan> seen=new HashSet<Scan>();Scan[] scans={new Scan("TRK1001","HUB-A"),new Scan("TRK1002","HUB-B"),new Scan("TRK1001","HUB-A"),new Scan("TRK1001","HUB-C")};for(Scan s:scans){latestHub.put(s.tracking,s.hub);if(!seen.add(s))System.out.println("Scanned twice: "+s.tracking+" at "+s.hub);}System.out.println("Latest hub for TRK1001: "+latestHub.get("TRK1001"));System.out.println("Average lookup O(1), space O(n).");}
+}
