@@ -1,0 +1,9 @@
+public class Set2_Task1_BSTClaims {
+ static class N{int v;N l,r;N(int v){this.v=v;}}
+ static N add(N n,int v){if(n==null)return new N(v);if(v<n.v)n.l=add(n.l,v);else if(v>n.v)n.r=add(n.r,v);return n;}
+ static boolean has(N n,int v){if(n==null)return false;if(n.v==v)return true;return v<n.v?has(n.l,v):has(n.r,v);}
+ static void in(N n){if(n!=null){in(n.l);System.out.print(n.v+" ");in(n.r);}}
+ static void pre(N n){if(n!=null){System.out.print(n.v+" ");pre(n.l);pre(n.r);}}
+ static void post(N n){if(n!=null){post(n.l);post(n.r);System.out.print(n.v+" ");}}
+ public static void main(String[]x){int[] a={50,30,70,20,40,60,80};N r=null;for(int v:a)r=add(r,v);System.out.print("Inorder (sorted): ");in(r);System.out.print("\nPreorder: ");pre(r);System.out.print("\nPostorder: ");post(r);System.out.println("\nSearch 60: "+has(r,60));}
+}
