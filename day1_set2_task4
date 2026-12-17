@@ -1,0 +1,47 @@
+import java.time.*;
+import java.util.*;
+
+public class Set2_Task3_DuplicateTransactions {
+    static class Transaction {
+        String account, merchant;
+        int amount;
+        LocalDateTime time;
+        Transaction(String account, int amount, String merchant, String time) {
+            this.account = account; this.amount = amount;
+            this.merchant = merchant; this.time = LocalDateTime.parse(time);
+        }
+    }
+
+    static boolean sameDetails(Transaction a, Transaction b) {
+        return a.account.equals(b.account) && a.amount == b.amount
+                && a.merchant.equals(b.merchant);
+    }
+
+    public static void main(String[] args) {
+        List<Transaction> list = Arrays.asList(
+            new Transaction("A101", 500, "Amazon", "2026-12-16T10:00:00"),
+            new Transaction("A102", 300, "Store", "2026-12-16T10:02:00"),
+            new Transaction("A101", 500, "Amazon", "2026-12-16T10:00:45"),
+            new Transaction("A101", 500, "Amazon", "2026-12-16T10:03:00")
+        );
+
+        Map<String, List<Transaction>> groups = new HashMap<String, List<Transaction>>();
+        for (Transaction t : list) {
+            String key = t.account + "|" + t.amount + "|" + t.merchant;
+            List<Transaction> previous = groups.get(key);
+            boolean duplicate = false;
+            if (previous != null) {
+                for (Transaction old : previous) {
+                    long seconds = Math.abs(Duration.between(old.time, t.time).getSeconds());
+                    if (seconds <= 60) { duplicate = true; break; }
+                }
+            } else {
+                previous = new ArrayList<Transaction>();
+                groups.put(key, previous);
+            }
+            if (duplicate) System.out.println("Duplicate posting: " + key + " at " + t.time);
+            previous.add(t);
+        }
+        System.out.println("HashMap grouping gives average O(n) grouping; time-window comparisons depend on group size.");
+    }
+}
