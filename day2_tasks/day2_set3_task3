@@ -1,0 +1,7 @@
+import java.util.*;
+public class Set3_Task3_LogisticsGraph {
+ static class G{Map<String,List<String>>a=new LinkedHashMap<String,List<String>>();void hub(String s){if(!a.containsKey(s))a.put(s,new ArrayList<String>());}void edge(String u,String v){hub(u);hub(v);a.get(u).add(v);a.get(v).add(u);}
+ List<String>bfs(String s,String end){Queue<String>q=new LinkedList<String>();Map<String,String>p=new HashMap<String,String>();Set<String>seen=new HashSet<String>();q.add(s);seen.add(s);while(!q.isEmpty()){String u=q.poll();if(u.equals(end))break;for(String v:a.get(u))if(seen.add(v)){p.put(v,u);q.add(v);}}if(!seen.contains(end))return Collections.emptyList();LinkedList<String>out=new LinkedList<String>();for(String v=end;v!=null;v=p.get(v))out.addFirst(v);return out;}
+ void dfs(String u,Set<String>s){s.add(u);System.out.print(u+" ");for(String v:a.get(u))if(!s.contains(v))dfs(v,s);}}
+ public static void main(String[]x){G g=new G();for(String s:new String[]{"A","B","C","D","E","F","G","H","I","J"})g.hub(s);g.edge("A","B");g.edge("A","C");g.edge("B","D");g.edge("C","D");g.edge("D","E");g.edge("E","F");g.edge("F","G");g.edge("G","H");g.edge("H","I");g.edge("I","J");System.out.println("Fewest-hop route A to J: "+g.bfs("A","J"));System.out.print("Reachable from depot A (DFS): ");g.dfs("A",new HashSet<String>());System.out.println("\nBFS/DFS O(V+E).");}
+}
