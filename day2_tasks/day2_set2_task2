@@ -1,0 +1,5 @@
+import java.util.*;
+public class Set2_Task2_DuplicateClaims {
+ static String key(String policy,String date){return policy.replaceAll("\\s+","").toUpperCase(Locale.ROOT)+"|"+date.replaceAll("\\s+","").toUpperCase(Locale.ROOT);}
+ public static void main(String[]x){String[][] claims={{" ab 123 ","2026-12-01"},{"XY 900","2026-12-02"},{"AB123","2026-12-01"},{"xy900","2026-12-02"}};Set<String> seen=new HashSet<String>();for(String[] c:claims){String k=key(c[0],c[1]);if(!seen.add(k))System.out.println("Duplicate/near duplicate: "+k);else System.out.println("New claim: "+k);}System.out.println("Hash collisions are handled by bucket equality checks; average total O(n), space O(n).");}
+}
