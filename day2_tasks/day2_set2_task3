@@ -1,0 +1,7 @@
+import java.util.*;
+public class Set2_Task3_ClaimApprovalGraph {
+ static class G{Map<String,List<String>> a=new LinkedHashMap<String,List<String>>();void edge(String u,String v){if(!a.containsKey(u))a.put(u,new ArrayList<String>());if(!a.containsKey(v))a.put(v,new ArrayList<String>());a.get(u).add(v);}
+ List<String> path(String s,String end){Queue<String>q=new LinkedList<String>();Map<String,String>p=new HashMap<String,String>();Set<String>seen=new HashSet<String>();q.add(s);seen.add(s);while(!q.isEmpty()){String u=q.poll();if(u.equals(end))break;for(String v:a.get(u))if(seen.add(v)){p.put(v,u);q.add(v);}}if(!seen.contains(end))return Collections.emptyList();LinkedList<String> out=new LinkedList<String>();for(String v=end;v!=null;v=p.get(v))out.addFirst(v);return out;}
+ boolean hasCycle(){Set<String>d=new HashSet<String>(),act=new HashSet<String>();for(String u:a.keySet())if(cyc(u,d,act))return true;return false;}boolean cyc(String u,Set<String>d,Set<String>act){if(act.contains(u))return true;if(d.contains(u))return false;d.add(u);act.add(u);for(String v:a.get(u))if(cyc(v,d,act))return true;act.remove(u);return false;}}
+ public static void main(String[]x){G g=new G();g.edge("registration","assessment");g.edge("assessment","surveyor");g.edge("surveyor","settlement");g.edge("assessment","settlement");System.out.println("Shortest path: "+g.path("registration","settlement"));System.out.println("Cycle: "+g.hasCycle());g.edge("settlement","registration");System.out.println("After back-edge, cycle: "+g.hasCycle());}
+}
