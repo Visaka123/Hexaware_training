@@ -1,0 +1,56 @@
+public class Set1_Task4_CustomStackQueue {
+    static class MyStack {
+        int[] data = new int[5];
+        int top = -1;
+        void push(int value) {
+            if (top == data.length - 1) System.out.println("Stack overflow");
+            else data[++top] = value;
+        }
+        int pop() {
+            if (top == -1) throw new RuntimeException("Stack is empty");
+            return data[top--];
+        }
+        boolean isEmpty() { return top == -1; }
+    }
+
+    // Circular queue: reuses freed array positions.
+    static class MyQueue {
+        int[] data = new int[5];
+        int front = 0, rear = 0, size = 0;
+        void enqueue(int value) {
+            if (size == data.length) {
+                System.out.println("Queue is full");
+                return;
+            }
+            data[rear] = value;
+            rear = (rear + 1) % data.length;
+            size++;
+        }
+        int dequeue() {
+            if (size == 0) throw new RuntimeException("Queue is empty");
+            int value = data[front];
+            front = (front + 1) % data.length;
+            size--;
+            return value;
+        }
+    }
+
+    public static void main(String[] args) {
+        MyStack stack = new MyStack();
+        stack.push(101); stack.push(102); stack.push(103);
+        System.out.println("Undo last edit: " + stack.pop());
+
+        MyQueue queue = new MyQueue();
+        queue.enqueue(201); queue.enqueue(202); queue.enqueue(203);
+        System.out.println("Dispatch next order: " + queue.dequeue());
+
+        // Built-in equivalents:
+        java.util.Deque<Integer> builtInStack = new java.util.ArrayDeque<Integer>();
+        builtInStack.push(1);
+        System.out.println("Built-in stack pop: " + builtInStack.pop());
+
+        java.util.Queue<Integer> builtInQueue = new java.util.ArrayDeque<Integer>();
+        builtInQueue.offer(1);
+        System.out.println("Built-in queue poll: " + builtInQueue.poll());
+    }
+}
