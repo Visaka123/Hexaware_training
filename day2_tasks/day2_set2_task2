@@ -1,0 +1,5 @@
+import java.util.*;
+public class Set1_Task2_HashingSKU {
+ static class Chained { LinkedList<String>[] t; Chained(int n){t=new LinkedList[n];for(int i=0;i<n;i++)t[i]=new LinkedList<String>();} int hash(String s){return Math.floorMod(s.hashCode(),t.length);} void put(String s){if(!t[hash(s)].contains(s))t[hash(s)].add(s);} boolean has(String s){return t[hash(s)].contains(s);} }
+ public static void main(String[]x){Chained c=new Chained(5);c.put("SKU-100");c.put("SKU-105");c.put("SKU-110");System.out.println("Custom lookup SKU-105: "+c.has("SKU-105"));System.out.println("Collision example: inspect bucket "+c.hash("SKU-100")+"; chaining stores colliding keys in a list.");HashMap<String,Integer> m=new HashMap<String,Integer>();for(int i=0;i<100000;i++)m.put("SKU-"+i,i);long st=System.nanoTime();int result=0;for(int i=0;i<100000;i++)result=m.get("SKU-99999");long elapsed=System.nanoTime()-st;System.out.println("SKUs: "+m.size()+", lookup result: "+result);System.out.println("100000 lookups: "+elapsed+" ns");System.out.println("HashMap average lookup O(1), worst O(n) in general.");}
+}
