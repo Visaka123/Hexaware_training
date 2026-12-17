@@ -1,0 +1,19 @@
+import java.util.*;
+
+public class Set3_Task3_DoubleBooking {
+    public static void main(String[] args) {
+        String[] bookings = {
+            "P101|2026-12-17T10:00",
+            "P102|2026-12-17T10:00",
+            "P101|2026-12-17T10:00",
+            "P101|2026-12-17T11:00"
+        };
+
+        Set<String> bookedSlots = new HashSet<String>();
+        for (String booking : bookings) {
+            if (!bookedSlots.add(booking))
+                System.out.println("Double booking detected: " + booking);
+        }
+        System.out.println("Average HashSet lookup/insertion O(1); total O(n), space O(n).");
+    }
+}
