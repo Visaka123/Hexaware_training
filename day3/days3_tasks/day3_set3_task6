@@ -1,0 +1,52 @@
+6. JIRA Board Setup
+Project Name: Hospital Appointment Booking Application
+Epics
+1. Booking
+2. Rescheduling and Cancellation
+3. Reminders
+4. Doctor Schedule Management
+Workflow
+To Do
+1
+
+Stories waiting for development.
+In Progress
+2
+
+Stories currently being developed.
+In Review
+3
+
+Stories waiting for code review and testing.
+Done
+4
+
+Stories that satisfy the Definition of Done.
+
+Definition of Ready (DoR)
+A user story is ready for development when:
+1. User story is clearly defined.
+2. Business requirements are understood.
+3. Acceptance criteria are written.
+4. Dependencies are identified.
+5. Story points are estimated.
+6. Product Owner approves the story.
+7. Required designs or supporting information are available.
+  
+Definition of Done (DoD)
+A user story is completed when:
+1. Development is completed.
+2. Code review is completed.
+3. Unit testing is successful.
+4. Integration testing is successful.
+5. No critical bugs remain.
+6. Acceptance criteria are satisfied.
+7. Documentation is updated.
+8. Product Owner accepts the completed story.
+  
+Final Summary
+Set	Application	Epics	User Stories	Total Story Points
+Set 1	Online Grocery Delivery	3	12	41
+Set 2	Insurance Claims Portal	4	12	48
+Set 3	Hospital Appointment Booking	4	12	43
+Total	All Applications	11	36	132
