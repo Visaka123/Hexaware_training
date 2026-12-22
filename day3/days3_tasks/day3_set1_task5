@@ -1,0 +1,67 @@
+5. MoSCoW Prioritisation and Story Points
+  
+MoSCoW stands for Must Have, Should Have, Could Have and Won't Have (for now).
+  
+ID	User Story	Priority	Points
+US01	Browse categories	Must	2
+US02	Search products	Must	3
+US03	View product details	Must	2
+US04	Filter by price	Could	3
+US05	Add products to cart	Must	3
+US06	Update quantity	Must	2
+US07	Remove products	Should	2
+US08	Online payment	Must	8
+US09	Select address	Must	3
+US10	Select delivery slot	Should	5
+US11	Track order	Should	5
+US12	Delivery notifications	Could	3
+	Total		41
+  
+Fibonacci Estimation
+  
+Story points are estimated using Fibonacci values:
+
+1, 2, 3, 5, 8, 13
+- 1 – Very simple
+- 2 – Simple
+- 3 – Medium
+- 5 – Moderate complexity
+- 8 – Complex
+- 13 – Very complex
+
+  
+Planning Poker
+The development team discusses each story and independently selects a story-point value. The team then compares estimates and discusses differences until reaching an agreement.
+
+Reference Story: US01 – Browse Categories.
+
+It is assigned 2 story points because it involves displaying predefined grocery categories and has relatively low complexity. Other stories are estimated by comparing their effort and complexity with this reference.
+6. JIRA Board Setup
+Project Name: Grocery Delivery Application
+
+Epics:
+1. Browse and Search
+2. Cart and Checkout
+3. Delivery Tracking
+Workflow:
+
+To Do → In Progress → In Review → Done
+  
+Definition of Ready (DoR)
+A user story is ready for development when:
+1. Story is written in the correct format.
+2. Requirements are clearly understood.
+3. Acceptance criteria are defined.
+4. Dependencies are identified.
+5. Story is estimated.
+6. Product Owner approves the priority.
+  
+Definition of Done (DoD)
+A user story is completed when:
+1. Development is completed.
+2. Code review is completed.
+3. Unit testing is successful.
+4. Integration testing is completed.
+5. No critical bugs remain.
+6. Acceptance criteria are satisfied.
+7. Product Owner accepts the story.
