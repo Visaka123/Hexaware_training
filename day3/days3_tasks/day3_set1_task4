@@ -1,0 +1,21 @@
+4. Acceptance Criteria – Given / When / Then
+Story 1: Browse Categories
+- Given the customer has opened the application,
+- When the customer selects the grocery category,
+- Then the application should display available grocery products.
+Story 2: Search Products
+- Given the customer is on the home page,
+- When the customer enters a product name,
+- Then matching products should be displayed.
+Story 3: Add Products to Cart
+- Given the customer has selected an available product,
+- When the customer clicks Add to Cart,
+- Then the product should be added to the shopping cart.
+Story 4: Online Payment
+- Given the customer has products in the cart,
+- When the customer completes a valid payment,
+- Then the order should be confirmed.
+Story 5: Negative Scenario – Unavailable Product
+- Given the customer is viewing a product that is out of stock,
+- When the customer tries to add it to the cart,
+- Then the application should display an out-of-stock message and prevent the addition.
