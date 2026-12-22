@@ -1,0 +1,40 @@
+3. INVEST Checklist
+  
+INVEST stands for:
+  
+- I – Independent: Story should not depend heavily on another story.
+- N – Negotiable: Details can be discussed with the team.
+- V – Valuable: Provides value to the customer.
+- E – Estimable: Effort can be estimated.
+- S – Small: Can be completed within one sprint.
+- T – Testable: Has clear conditions for testing.
+  
+Story	I	N	V	E	S	T
+Browse categories	✓	✓	✓	✓	✓	✓
+Search products	✓	✓	✓	✓	✓	✓
+View product details	✓	✓	✓	✓	✓	✓
+Filter by price	✓	✓	✓	✓	✓	✓
+Add to cart	✓	✓	✓	✓	✓	✓
+Update quantity	✓	✓	✓	✓	✓	✓
+Remove products	✓	✓	✓	✓	✓	✓
+Online payment	✓	✓	✓	✓	✓	✓
+Select address	✓	✓	✓	✓	✓	✓
+Select delivery slot	✓	✓	✓	✓	✓	✓
+Track order	✓	✓	✓	✓	✓	✓
+Receive notifications	✓	✓	✓	✓	✓	✓
+  
+Rewriting Two Weak Stories
+Original Story 1: As a customer, I want to manage my cart so that I can purchase groceries.
+
+Problem: Too broad and contains multiple activities.
+
+Rewritten stories:
+- As a customer, I want to add a product to my cart so that I can purchase it.
+- As a customer, I want to update the quantity of a product so that I can change the order quantity.
+Original Story 2: As a customer, I want to manage delivery so that I receive my order.
+
+Problem: Not specific enough.
+
+Rewritten stories:
+- As a customer, I want to select a delivery address so that my order reaches the correct location.
+- As a customer, I want to select a delivery time slot so that I can receive my order conveniently.
