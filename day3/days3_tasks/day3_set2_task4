@@ -1,0 +1,21 @@
+4. Acceptance Criteria – Claim Registration
+  
+Story 1: Customer Registration
+- Given the customer is on the registration page,
+- When the customer enters valid registration details,
+- Then the system should create the customer account.
+  
+Story 2: Submit Insurance Claim
+- Given the customer is logged in,
+- When the customer submits valid claim details,
+- Then the system should register the claim and generate a claim ID.
+  
+Story 3: Enter Policy Details
+- Given the customer is registering a claim,
+- When the customer enters a valid policy number,
+- Then the system should retrieve or verify the corresponding policy details.
+  
+Story 4: Negative Scenario – Invalid Details
+- Given the customer is on the claim registration page,
+- When the customer enters invalid or incomplete mandatory information,
+- Then the system should display appropriate validation messages and prevent submission.
