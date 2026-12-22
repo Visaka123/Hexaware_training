@@ -1,0 +1,31 @@
+4. Acceptance Criteria – Given / When / Then
+  
+Story 1: Book Appointment
+  
+- Given the patient has logged into the application,
+- When the patient selects an available doctor and time slot,
+- Then the system should confirm the appointment and generate an appointment ID.
+  
+Story 2: View Available Doctors
+  
+- Given the patient is on the doctor selection page,
+- When the patient selects a department,
+- Then the system should display the available doctors in that department.
+  
+Story 3: Reschedule Appointment
+  
+- Given the patient has an existing appointment,
+- When the patient selects a new available time slot,
+- Then the system should update the appointment details.
+  
+Story 4: Cancel Appointment
+  
+- Given the patient has a confirmed appointment,
+- When the patient selects the Cancel Appointment option,
+- Then the system should cancel the appointment and update its status.
+  
+Story 5: Negative Scenario – Slot Already Taken
+  
+- Given a patient has selected an appointment slot,
+- When another patient books the same slot before the first booking is confirmed,
+- Then the system should display a message that the slot is unavailable and ask the patient to select another slot.
