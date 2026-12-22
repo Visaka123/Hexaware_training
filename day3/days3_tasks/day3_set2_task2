@@ -1,0 +1,21 @@
+2. Four Epics and User Stories
+  
+Epic 1: Claim Registration
+1. As a customer, I want to register using my details so that I can access the portal.
+2. As a customer, I want to submit an insurance claim so that I can request compensation.
+3. As a customer, I want to enter policy details so that my claim can be verified.
+  
+Epic 2: Document Upload
+4. As a customer, I want to upload supporting documents so that I can provide claim evidence.
+5. As a customer, I want to view uploaded documents so that I can verify my submissions.
+6. As a customer, I want to replace an incorrect document so that I can submit the correct file.
+  
+Epic 3: Claim Tracking
+7. As a customer, I want to view my claim status so that I can know its progress.
+8. As a customer, I want to view claim history so that I can check previous claims.
+9. As an insurance officer, I want to review claim details so that I can process claims.
+  
+Epic 4: Settlement Notifications
+10. As a customer, I want to receive claim approval notifications so that I know the decision.
+11. As a customer, I want to receive rejection notifications so that I understand the claim outcome.
+12. As a customer, I want to receive settlement notifications so that I know when payment is processed.
