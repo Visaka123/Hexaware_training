@@ -1,0 +1,48 @@
+6. JIRA Project Setup
+  
+Project Name: Insurance Claims Portal
+
+Epics:
+1. Claim Registration
+2. Document Upload
+3. Claim Tracking
+4. Settlement Notifications
+  
+Story Workflow:
+
+To Do → In Progress → In Review → Done
+  
+Definition of Ready (DoR)
+1. User story is clearly written.
+2. Business requirements are available.
+3. Acceptance criteria are defined.
+4. Dependencies are identified.
+5. Story points are assigned.
+6. Product Owner approves the story.
+  
+Definition of Done (DoD)
+1. Code is developed.
+2. Code review is completed.
+3. Unit tests are passed.
+4. Integration tests are passed.
+5. Security checks are completed.
+6. Acceptance criteria are satisfied.
+7. Product Owner approves the completed feature.
+  
+Scrum Roles, Events and Artifacts
+  
+Roles:
+- Product Owner – Manages product backlog.
+- Scrum Master – Facilitates Scrum activities.
+- Developers – Build and test the application.
+  
+Events:
+- Sprint Planning – Plans the sprint work.
+- Daily Scrum – Discusses progress and blockers.
+- Sprint Review – Demonstrates completed work.
+- Sprint Retrospective – Identifies improvements.
+  
+Artifacts:
+- Product Backlog – List of all product requirements.
+- Sprint Backlog – Stories selected for the sprint.
+- Increment – Working product delivered at the end of the sprint.
