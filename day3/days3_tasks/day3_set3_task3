@@ -1,0 +1,20 @@
+3. INVEST Checklist and Rewriting
+  
+INVEST Checklist
+  
+User Story	I	N	V	E	S	T
+Patient registration	✓	✓	✓	✓	✓	✓
+View doctors	✓	✓	✓	✓	✓	✓
+Book appointment	✓	✓	✓	✓	✓	✓
+Reschedule appointment	✓	✓	✓	✓	✓	✓
+Cancel appointment	✓	✓	✓	✓	✓	✓
+View appointment details	✓	✓	✓	✓	✓	✓
+Appointment reminders	✓	✓	✓	✓	✓	✓
+Booking confirmation	✓	✓	✓	✓	✓	✓
+Cancellation notification	✓	✓	✓	✓	✓	✓
+View doctor schedule	✓	✓	✓	✓	✓	✓
+Update availability	✓	✓	✓	✓	✓	✓
+Block time slots	✓	✓	✓	✓	✓	✓
+  
+Rewriting Weak Stories
+Original Story 1:
