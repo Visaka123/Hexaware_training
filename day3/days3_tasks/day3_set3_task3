@@ -18,3 +18,19 @@ Block time slots	✓	✓	✓	✓	✓	✓
   
 Rewriting Weak Stories
 Original Story 1:
+As a patient, I want to manage appointments so that I can control my bookings.
+
+Problem: The story contains multiple activities.
+
+Rewritten:
+- As a patient, I want to reschedule my appointment so that I can change the appointment date.
+- As a patient, I want to cancel my appointment so that I can remove an unwanted booking.
+Original Story 2:
+
+As a doctor, I want to manage my schedule so that patients can book appointments.
+
+Problem: The story is too broad.
+
+Rewritten:
+- As a doctor, I want to update my available time slots so that patients can book appointments.
+- As a doctor, I want to block unavailable time slots so that patients cannot book during those periods.
