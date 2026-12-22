@@ -1,0 +1,35 @@
+3. INVEST Review and Vertical Splitting
+  
+A large story should be divided into smaller customer-value-based stories rather than technical layers.
+Original Story 1
+As a customer, I want to manage my insurance claim so that I can complete the claim process.
+
+Problem: Too large and contains several activities.
+
+Vertically split stories:
+- As a customer, I want to submit my claim details so that my claim can be registered.
+- As a customer, I want to upload supporting documents so that I can provide evidence.
+- As a customer, I want to view claim status so that I can track progress.
+Original Story 2
+As a customer, I want to manage claim documents so that I can complete my application.
+
+Problem: Too broad.
+
+Vertically split stories:
+- As a customer, I want to upload a document so that I can submit claim evidence.
+- As a customer, I want to view an uploaded document so that I can verify it.
+- As a customer, I want to replace an incorrect document so that I can correct my submission.
+  
+INVEST Checklist
+All 12 rewritten stories should be checked against:
+
+INVEST	Requirement
+  
+Independent	-Can be developed with minimal dependency.
+Negotiable	-Details can be discussed.
+Valuable	-Provides customer or business value.
+Estimable	-Effort can be estimated.
+Small	-Fits within a sprint.
+Testable	-Has measurable acceptance criteria.
+  
+The revised stories are sufficiently small and specific to be estimated and tested individually.
