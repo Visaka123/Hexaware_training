@@ -1,0 +1,17 @@
+SET 2 – Insurance Claims Portal
+  
+1. Product Vision Statement
+  
+To develop a secure and user-friendly insurance claims portal that allows customers to register insurance claims, upload required documents, track claim status and receive settlement notifications easily.
+Waterfall vs Agile Comparison
+  
+Waterfall	Agile
+  
+Follows a sequential approach.	Follows an iterative approach.
+Requirements are fixed initially.	Requirements can change.
+Testing usually happens after development phases.	Testing happens continuously.
+Customer feedback is limited during development.	Customer feedback is collected regularly.
+Changes are difficult to implement.	Changes can be handled easily.
+Why Agile suits this programme:
+
+Agile is suitable for the Insurance Claims Portal because insurance requirements and customer expectations may change frequently. The team can develop features in smaller increments and collect feedback from customers after every sprint. Important features such as claim registration and document upload can be delivered first. Continuous testing also helps improve security, reliability and customer satisfaction.
