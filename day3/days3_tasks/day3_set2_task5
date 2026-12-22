@@ -1,0 +1,34 @@
+5. Planning Poker and Story-Point Estimation
+  
+ID	User Story	Story Points
+US01	Customer registration	3
+US02	Submit insurance claim	5
+US03	Enter policy details	3
+US04	Upload documents	5
+US05	View uploaded documents	2
+US06	Replace incorrect document	3
+US07	View claim status	3
+US08	View claim history	5
+US09	Review claim details	8
+US10	Approval notifications	3
+US11	Rejection notifications	3
+US12	Settlement notifications	5
+	Total	48
+  
+Planning Poker Discussion
+  
+The team uses Fibonacci values: 1, 2, 3, 5, 8 and 13.
+
+Example:
+
+For the document upload story:
+
+- Developer 1 estimates 3 points.
+- Developer 2 estimates 5 points.
+- Developer 3 estimates 8 points.
+  
+The team discusses file validation, upload handling and error scenarios. After discussion, the team agrees on 5 points.
+
+Outlier Discussion: US09 – Review Claim Details receives 8 points because it requires reviewing several claim details and supporting documents. The team discusses its complexity and agrees on 8 points.
+
+Total Backlog Size = 48 Story Points.
