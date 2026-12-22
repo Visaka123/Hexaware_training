@@ -1,0 +1,49 @@
+5. Prioritisation and Planning Poker
+  
+Business Value vs Effort
+User Story	|Business Value	|Effort	Priority
+Patient registration	High	Medium	Must
+View available doctors	High	Low	Must
+Book appointment	Very High	High	Must
+Reschedule appointment	High	Medium	Should
+Cancel appointment	High	Low	Must
+View appointment details	High	Low	Must
+Appointment reminders	Medium	Medium	Should
+Booking confirmation	High	Low	Must
+Cancellation notification	Medium	Low	Should
+View doctor schedule	High	Medium	Must
+Update availability	High	Medium	Must
+Block time slots	Medium	Medium	Could
+Fibonacci Story-Point Estimation
+ID	User Story	Points
+US01	Patient registration	3
+US02	View available doctors	2
+US03	Book appointment	8
+US04	Reschedule appointment	5
+US05	Cancel appointment	3
+US06	View appointment details	2
+US07	Appointment reminders	5
+US08	Booking confirmation	2
+US09	Cancellation notification	2
+US10	View doctor schedule	3
+US11	Update availability	5
+US12	Block time slots	3
+	Total	43
+  
+Planning Poker
+The team uses Fibonacci numbers (1, 2, 3, 5, 8, 13) to estimate the complexity of each user story.
+
+Example: Book Appointment.
+- Developer 1: 5 points
+- Developer 2: 8 points
+- Developer 3: 13 points
+  
+After discussion, the team agrees on 8 story points because appointment booking involves doctor selection, slot availability checking and booking confirmation.
+Difference Between Story Points and Hours
+  
+Story Points	Hours
+Measure complexity and effort.	Measure actual time taken.
+Relative estimation.	Time-based estimation.
+Include uncertainty and difficulty.	Represent working duration.
+Example: 5 points.	Example: 5 hours.
+Story points do not directly represent working hours. They help the team compare the complexity of different user stories.
