@@ -1,0 +1,14 @@
+SET 3 – Hospital Appointment Booking Application
+1. Product Vision Statement
+  
+To develop a user-friendly hospital appointment booking application that allows patients to book, reschedule and cancel doctor appointments easily. The application will also provide appointment reminders and doctor availability information.
+Stakeholders and Scrum Role Mapping
+  
+Stakeholder|	Scrum Role	|Responsibility
+Hospital Management-	Product Owner-	Defines business requirements and priorities.
+Scrum Team Facilitator-	Scrum Master-	Guides the team and removes obstacles.
+Software Developers-	Developers-	Develop the application.
+Test Engineers -	Developers -	Test the application.
+Patients-	Customers-	Use the application to book appointments.
+Doctors-	Customers	-Manage their availability and view appointments.
+Receptionists-	Customers-	Assist with appointment management.
