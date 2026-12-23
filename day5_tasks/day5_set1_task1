@@ -1,0 +1,34 @@
+Task 1: Normalise the spreadsheet to 3NF
+Original attributes:
+
+SKU, Product Name, Category, Supplier Name, Supplier Phone, Warehouse, Quantity, Reorder Level.
+
+1. Insert Anomaly:
+
+A new supplier cannot be added unless a product is available for that supplier.
+
+2. Update Anomaly:
+
+If a supplier changes their phone number, the number must be updated in multiple rows. Otherwise, inconsistent data may occur.
+
+3. Delete Anomaly:
+
+If the last product supplied by a supplier is deleted, the supplier's information may also be lost.
+
+4. Normalisation into 3NF:
+
+The original spreadsheet is divided into the following tables:
+
+Table	Attributes
+Category	category_id (PK), category_name
+Supplier	supplier_id (PK), supplier_name, supplier_phone
+Warehouse	warehouse_id (PK), warehouse_name
+Product	sku (PK), product_name, category_id (FK), supplier_id (FK)
+Inventory	inventory_id (PK), sku (FK), warehouse_id (FK), quantity, reorder_level
+  
+5. Explanation:
+- 1NF: All columns contain atomic values without repeating groups.
+- 2NF: All non-key attributes depend on the complete primary key.
+- 3NF: Transitive dependencies are removed by separating Category, Supplier and Warehouse into individual tables.
+  
+Result: The spreadsheet is successfully normalised into 3NF, reducing data redundancy and preventing insertion, update and deletion anomalies.
